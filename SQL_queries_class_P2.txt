@@ -1,0 +1,131 @@
+
+show databases;
+use classicmodels;
+show tables;
+
+select * from customers;
+select * from orders;
+select distinct status from orders;
+
+select a.customernumber, a.country, b.ordernumber, b.status
+from customers a
+inner join orders b
+on a.customernumber = b.customernumber
+order by a.customernumber;
+
+select a.customernumber, a.country, a.customername, a.phone, b.ordernumber, b.status
+from customers a
+inner join orders b
+on a.customernumber = b.customernumber
+where b.status = 'Disputed'
+and a.country NOT IN ("Spain")
+order by a.customernumber;
+
+select a.customernumber, a.country, a.customername, a.phone, b.ordernumber, b.status
+from customers a
+LEFT join orders b
+on a.customernumber = b.customernumber
+order by a.customernumber;
+
+select a.customernumber, a.country, a.customername, a.phone, b.ordernumber, b.status
+from customers a
+RIGHT join orders b
+on a.customernumber = b.customernumber
+order by a.customernumber;
+
+select * from customers order by customernumber;
+
+select distinct state from offices;
+
+select distinct state from customers
+union ALL
+select distinct state from offices;
+
+
+select a.customernumber, a.country, a.customername, a.phone, b.ordernumber, b.status,c.ordernumber
+from customers a
+LEFT join orders b
+on a.customernumber = b.customernumber
+LEFT join orderdetails c
+on a.customernumber = c.customernumber
+order by a.customernumber;
+
+
+create database testdb1;
+drop database testdb1;
+
+use testdb1;
+create table Persons(
+PersonID int,
+LastName varchar(255),
+FirstName varchar(255),
+Address varchar(255),
+City varchar(255)
+);
+
+select * from Persons;
+
+insert into Persons values
+(50, 'ABC', 'DEF', 'XYZ', 'AAA'),
+(51, 'AAC', 'DAF', 'AYZ', 'ABA')
+;
+
+Drop table Persons;
+
+
+
+use moviesdb;
+select * from movies;
+
+select * from moviesdb.financials;
+
+
+select distinct industry from movies;
+
+
+select distinct bollywood from movies;
+
+select count(movie_id) as cnt, industry
+from movies
+group by industry
+;
+Use table movies and financials. Movie ID, title, Budget and revenue;
+
+select movies.movie_ID, movies.title, Financials.budget, financials.revenue 
+from movies 
+LEFT join financials 
+on movies.movie_ID=Financials.movie_ID 
+order by movies.movie_ID;
+
+select movies.movie_ID, movies.title, movies.industry, Financials.budget, financials.revenue 
+from movies 
+LEFT join financials 
+on movies.movie_ID=Financials.movie_ID 
+where movies.industry = 'Bollywood'
+order by movies.movie_ID
+;
+
+
+select distinct unit from financials;
+
+SELECT *,
+CASE
+    WHEN unit = "Thousands" THEN revenue/1000
+    WHEN unit = "Billions" THEN revenue*1000
+    ELSE revenue
+END AS revenue_mn
+FROM financials;
+
+select *,(revenue-budget)as profit
+from financials;
+
+select * from movies;
+select movie_id, title, industry,imdb_rating from movies order by imdb_rating desc;
+
+select rank() over (order by imdb_rating desc) as rating, title, imdb_rating from movies;
+
+select dense_rank() over (order by imdb_rating desc) as rating, title, imdb_rating from movies;
+
+select dense_rank() over (partition by industry order by imdb_rating desc) as rating, title, imdb_rating from movies;
+
+

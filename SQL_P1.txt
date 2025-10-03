@@ -1,0 +1,88 @@
+show databases;
+use classicmodels;
+show tables;
+
+select * from customers;
+select * from customers order by customernumber;
+
+select * from employees;
+
+select customernumber,customername,contactlastname from customers limit 5;
+select customernumber from customers;
+select * from customers limit 5;
+select * from customers where state is NULL;
+select * from customers where state is null and postalcode is null;
+select * from customers where state is null or postalcode is null;
+Select * from CUSTOMERS where COUNTRY = "FRANCE";
+select * from customers where creditlimit > 100000;
+
+select * from customers where creditlimit > 100000 and creditlimit < 200000;
+select * from customers where 100000 < creditlimit < 200000;
+select customername, creditlimit from customers where creditlimit between 100000 and 200000;
+
+select customername, creditlimit from customers where creditlimit between 100000 and 200000 order by creditlimit asc;
+select * from customers where creditlimit between 100000 and 200000 order by salesrepemployeenumber asc, creditlimit asc;
+
+select * from customers where country = 'USA';
+select * from customers where country = 'USA' or country = 'France';
+select * from customers where country IN ('USA' ,'France');
+select * from customers where country not in ('USA' ,'France');
+select * from customers where country = 'USA' and creditlimit > 100000 order by creditlimit desc limit 2;
+
+select * from customers where customername like '%Ltd.%';
+select * from customers where contactfirstname like '%h%';
+select * from customers where contactfirstname like '_o%';
+select distinct country from customers order by country;
+select count(distinct country) as cnt_country from customers;
+select count(country) from customers;
+select count(distinct country,city) from customers order by country;
+select count(*) from (select distinct country,city from customers order by country) as b;
+
+select min(creditlimit) as min_cred, max(creditlimit) as max_cred, count(creditlimit) as cnt_cred,
+sum(creditlimit) as sum_cred from customers;
+
+select country, count(customernumber) as cnt
+from customers
+group by country
+;
+
+select country, count(customernumber) as cnt
+from customers
+group by country
+order by cnt desc
+limit 5
+;
+
+select country, sum(creditlimit) as max_cred
+from customers 
+group by country
+order by max_cred desc;
+
+select country, sum(creditlimit) as max_cred
+from customers 
+where country in ('USA','France')
+group by country
+having max_cred > 300000
+order by max_cred desc;
+
+select country, sum(creditlimit) as max_cred, count(customernumber) as cnt_cust
+from customers 
+group by country
+having max_cred > 300000
+order by max_cred desc;
+
+select * from offices;
+
+select distinct state from customers order by state;
+select count(distinct state) from customers;
+select count(distinct state) from offices;
+
+select distinct state from customers where state IN (select distinct state from offices);
+
+select distinct state from customers where state NOT IN (select distinct state from offices where state is not null);
+
+
+
+
+
+
